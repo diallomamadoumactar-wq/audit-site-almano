@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit Stratégique — Almano Group</title>
+<meta name="description" content="Audit consolidé du site almanogroup.com : analyse, diagnostics et pistes de solution priorisées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f1e8;
+  --bg-alt: #ebe5d4;
+  --ink: #1a1a1a;
+  --ink-soft: #3d3d3d;
+  --ink-mute: #6b6b6b;
+  --rule: #1a1a1a;
+  --accent: #c8401b;
+  --accent-soft: #e8d5a8;
+  --critical: #b8281a;
+  --warning: #c4811f;
+  --good: #2d5a3d;
+  --paper: #faf7f0;
+  --solution: #1f4e6b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.masthead {
+  border-bottom: 2px solid var(--ink);
+  padding: 24px 0 18px;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.masthead-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.brand .dot { color: var(--accent); }
+.meta-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero {
+  border-bottom: 1px solid var(--ink);
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-inner { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kicker::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+.hero h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(40px, 6.5vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-bottom: 32px;
+  max-width: 16ch;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
+  margin-top: 48px;
+  max-width: 900px;
+}
+.hero-meta dt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+}
+.hero-meta dd {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.toc {
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  padding: 32px 0;
+}
+.toc-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.toc-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.toc-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 8px 32px;
+}
+.toc-list li {
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.toc-list .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  min-width: 28px;
+}
+.toc-list a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.toc-list a:hover { border-bottom-color: var(--ink); }
+
+.section {
+  border-bottom: 1px solid var(--ink);
+  padding: 80px 0;
+}
+.section:nth-of-type(even) { background: var(--bg-alt); }
+.section-inner { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.section-header {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 32px;
+  margin-bottom: 56px;
+  align-items: start;
+  border-top: 2px solid var(--ink);
+  padding-top: 24px;
+}
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.section-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 18ch;
+}
+
+.lead {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  line-height: 1.45;
+  font-weight: 400;
+  margin-bottom: 32px;
+  max-width: 60ch;
+  color: var(--ink-soft);
+}
+.lead em { font-style: italic; }
+
+.prose p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  max-width: 65ch;
+  color: var(--ink-soft);
+}
+.prose p strong { color: var(--ink); font-weight: 600; }
+.prose h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  margin: 48px 0 16px;
+  letter-spacing: -0.015em;
+}
+.prose h4 {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 32px 0 12px;
+  color: var(--ink);
+}
+
+.callout {
+  border-left: 3px solid var(--accent);
+  padding: 20px 24px;
+  background: var(--paper);
+  margin: 28px 0;
+  font-size: 15px;
+}
+.callout-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  display: block;
+  font-weight: 600;
+}
+.callout.critical { border-color: var(--critical); }
+.callout.critical .callout-tag { color: var(--critical); }
+.callout.warning { border-color: var(--warning); }
+.callout.warning .callout-tag { color: var(--warning); }
+.callout.good { border-color: var(--good); }
+.callout.good .callout-tag { color: var(--good); }
+
+/* Bloc problème + solution */
+.diagnostic {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  margin: 32px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.diagnostic-side {
+  padding: 28px 32px;
+}
+.diagnostic-side.problem {
+  border-right: 1px solid var(--ink);
+  background: #f9ece6;
+}
+.diagnostic-side.solution {
+  background: #e7f0f4;
+}
+.diagnostic-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.diagnostic-side.problem .diagnostic-tag { color: var(--critical); }
+.diagnostic-side.solution .diagnostic-tag { color: var(--solution); }
+.diagnostic h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.diagnostic p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  color: var(--ink-soft);
+}
+.diagnostic ul { padding-left: 18px; margin-top: 10px; }
+.diagnostic li {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.t-wrap { overflow-x: auto; margin: 24px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--paper);
+}
+th, td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--bg-alt);
+  vertical-align: top;
+}
+th {
+  background: var(--ink);
+  color: var(--bg);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+tr:hover td { background: var(--bg-alt); }
+.tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tag.crit { background: var(--critical); color: white; }
+.tag.warn { background: var(--warning); color: white; }
+.tag.good { background: var(--good); color: white; }
+.tag.neutral { background: var(--ink); color: var(--bg); }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+  border: 1px solid var(--ink);
+  margin: 32px 0;
+}
+.metric {
+  padding: 24px;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+}
+.metric:last-child { border-right: none; }
+.metric-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
+  margin-bottom: 12px;
+}
+.metric-val {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+.metric-val.crit { color: var(--critical); }
+.metric-val.warn { color: var(--warning); }
+.metric-val.good { color: var(--good); }
+.metric-sub { font-size: 12px; color: var(--ink-mute); }
+
+.dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--ink);
+  margin: 32px 0;
+}
+.dual-col { padding: 32px; }
+.dual-col:first-child {
+  border-right: 1px solid var(--ink);
+  background: var(--paper);
+}
+.dual-col:last-child { background: var(--bg-alt); }
+.dual-col h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+.dual-col ul { list-style: none; padding: 0; }
+.dual-col li {
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--bg-alt);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.roadmap { margin: 32px 0; }
+.phase {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 32px;
+  border-top: 1px solid var(--ink);
+  padding: 28px 0;
+  align-items: start;
+}
+.phase:last-child { border-bottom: 1px solid var(--ink); }
+.phase-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.phase-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: -0.015em;
+}
+.phase ul { list-style: none; padding: 0; }
+.phase li {
+  padding-left: 24px;
+  position: relative;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.phase li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.insight {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-top: 1px solid var(--bg-alt);
+  align-items: start;
+}
+.insight:last-child { border-bottom: 1px solid var(--bg-alt); }
+.insight-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+}
+.insight h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: -0.015em;
+}
+.insight p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.footer {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 48px 0 32px;
+}
+.footer-inner { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(245, 241, 232, 0.2);
+}
+.footer h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.footer p {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+.footer-bottom {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.5;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .section { padding: 56px 0; }
+  .section-header { grid-template-columns: 1fr; gap: 12px; }
+  .toc-inner { grid-template-columns: 1fr; gap: 16px; }
+  .toc-list { grid-template-columns: 1fr; }
+  .dual, .diagnostic { grid-template-columns: 1fr; }
+  .dual-col:first-child, .diagnostic-side.problem { border-right: none; border-bottom: 1px solid var(--ink); }
+  .phase { grid-template-columns: 1fr; gap: 12px; }
+  .insight { grid-template-columns: 1fr; gap: 8px; }
+  .hero { padding: 48px 0 40px; }
+  .metric { border-right: none; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .masthead { position: static; }
+  .section { page-break-inside: avoid; }
+  body { background: white; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">Audit<span class="dot">.</span> almanogroup.com</div>
+    <div class="meta-line">26 avril 2026</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Audit consolidé du site et du parcours de conversion</div>
+    <h1>Une exécution plus aboutie qu'il n'y paraît, des <em>frictions précises</em> à corriger.</h1>
+    <p class="lead">Le site Almano Group est mieux pensé que ne le laissent supposer les seuls outils techniques. L'équipe qui l'a construit a fait des choix justes pour le B2B africain : système de panier-devis hybride, paiement par virement explicité, architecture catalogue par application, copywriting français propre. Les vrais problèmes restants sont précis, identifiables, et chacun a une piste de solution actionnable. Ce document les pose, les hiérarchise, et propose une roadmap de mise en œuvre.</p>
+    <dl class="hero-meta">
+      <div><dt>Périmètre testé</dt><dd>Home, Services, Produits, Panier, Checkout</dd></div>
+      <div><dt>Méthode</dt><dd>Test parcours complet + outils SEO/perf</dd></div>
+      <div><dt>Sources</dt><dd>PageSpeed · Semrush · Crawl manuel · Captures réelles</dd></div>
+      <div><dt>Format</dt><dd>Constat + analyse + piste de solution</dd></div>
+    </dl>
+  </div>
+</section>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <div class="toc-label">Sommaire</div>
+    <ol class="toc-list">
+      <li><span class="num">01</span><a href="#executive">Synthèse exécutive</a></li>
+      <li><span class="num">02</span><a href="#performance">Performance technique</a></li>
+      <li><span class="num">03</span><a href="#seo">Visibilité & indexabilité</a></li>
+      <li><span class="num">04</span><a href="#parcours">Parcours testé pas à pas</a></li>
+      <li><span class="num">05</span><a href="#catalogue">Catalogue & UX produit</a></li>
+      <li><span class="num">06</span><a href="#checkout">Panier & checkout</a></li>
+      <li><span class="num">07</span><a href="#confiance">Signaux de confiance B2B</a></li>
+      <li><span class="num">08</span><a href="#bench">Benchmark concurrentiel</a></li>
+      <li><span class="num">09</span><a href="#insights">Insights stratégiques</a></li>
+      <li><span class="num">10</span><a href="#roadmap">Roadmap priorisée</a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- ============== 01 ============== -->
+<section class="section" id="executive">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <h2 class="section-title">Synthèse exécutive</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Le site est <strong>mieux pensé que ce que les outils techniques laissaient supposer</strong>. L'équipe qui l'a conçu a compris des choses justes : panier-devis hybride, paiement par virement explicité, architecture par application, drapeau Guinée pré-sélectionné, copywriting B2B français propre. Mais quelques frictions précises pénalisent l'expérience et la conversion.</p>
+
+      <div class="metrics">
+        <div class="metric"><div class="metric-label">Performance Mobile</div><div class="metric-val warn">69</div><div class="metric-sub">Score Lighthouse / 100</div></div>
+        <div class="metric"><div class="metric-label">LCP Mobile</div><div class="metric-val crit">5,9s</div><div class="metric-sub">Cible Google : &lt; 2,5s</div></div>
+        <div class="metric"><div class="metric-label">Pages crawlables</div><div class="metric-val warn">6</div><div class="metric-sub">Source Semrush</div></div>
+        <div class="metric"><div class="metric-label">Devises actives</div><div class="metric-val crit">1</div><div class="metric-sub">GNF uniquement</div></div>
+      </div>
+
+      <h3>Hiérarchie des problèmes après test complet</h3>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Problème #1 — Critique</div>
+          <h4>Le site n'est pas indexable correctement</h4>
+          <p>Application rendue côté client (SPA sans SSR ni prerendering). Google, les bots IA, les aperçus LinkedIn et WhatsApp voient en pratique une page vide. Toutes les sous-pages renvoient le même titre et aucun contenu textuel au crawler.</p>
+          <p>Conséquence : SEO bloqué, aperçus sociaux cassés, citations IA impossibles, audit Semrush limité à 6 pages.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Piste de solution</div>
+          <h4>Activer un rendu côté serveur ou prerendering</h4>
+          <p>Trois options selon la stack actuelle :</p>
+          <ul>
+            <li><strong>Migration framework SSR</strong> : Next.js (React), Nuxt (Vue), Astro (statique léger) — solution propre mais lourde</li>
+            <li><strong>Prerendering en place</strong> : service Prerender.io ou Rendertron qui génère des versions HTML statiques pour les bots — rapide, non-intrusif, ~200-500€/mois</li>
+            <li><strong>SSG complet</strong> : reconstruire en site statique pré-rendu — idéal pour un site vitrine + catalogue, performances maximales</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Problème #2 — Critique</div>
+          <h4>L'expérience mobile pénalise les visiteurs cibles</h4>
+          <p>Un visiteur mobile attend en moyenne 5,9 secondes avant de voir l'élément principal de la home (LCP). Sur les zones minières d'Afrique de l'Ouest, où la qualité réseau et les terminaux moyen de gamme sont la norme, l'expérience réelle est plus dégradée encore.</p>
+          <p>La donnée Google : un LCP de 5s génère ~90% de rebonds en plus qu'un LCP de 1s.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Piste de solution</div>
+          <h4>Optimiser les ressources critiques mobile</h4>
+          <p>Trois actions techniques au gain mesurable :</p>
+          <ul>
+            <li><strong>Image hero</strong> : format WebP/AVIF, srcset responsive, fetchpriority="high", preload — gain LCP estimé 1,5-2s</li>
+            <li><strong>CSS critique inline + JS en defer/async</strong> — gain estimé 1 130 ms (Lighthouse)</li>
+            <li><strong>Cache headers Cache-Control sur ressources statiques</strong> — gain visiteurs récurrents (typiquement les acheteurs B2B qui reviennent)</li>
+          </ul>
+          <p>Objectif réaliste : passer le score mobile de 69 à 90+, LCP de 5,9s à &lt; 3s.</p>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Problème #3 — Majeur</div>
+          <h4>Mix linguistique sur le catalogue casse la cohérence FR</h4>
+          <p>Les catégories produit ("Brakes & Filters", "Engine & Drivetrain Parts", "Lubricants & Greases") et les fiches produits ("CAT 777 Brake Assembly — Front brake assembly for Caterpillar 777 haul trucks. Wet disc brake system.") restent en anglais sur toute la page Produits, alors que le reste du site est en français.</p>
+          <p>Conséquence : un acheteur francophone moins à l'aise en anglais technique sera freiné. Signal de site non finalisé.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Piste de solution</div>
+          <h4>Compléter la base de données catalogue</h4>
+          <p>Action en deux temps :</p>
+          <ul>
+            <li><strong>Court terme</strong> : traduire les catégories et libellés génériques (Brakes & Filters → Freinage et filtration, Engine & Drivetrain Parts → Pièces moteur et transmission, etc.) dans le back-office</li>
+            <li><strong>Moyen terme</strong> : compléter chaque fiche produit avec un champ description FR (Front brake assembly… → Ensemble de freinage avant pour camion-benne Caterpillar 777, système à disque humide)</li>
+            <li><strong>Pour la version EN</strong> : conserver les libellés EN actuels qui sont déjà cohérents</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout warning">
+        <span class="callout-tag">Cap stratégique</span>
+        Le site a un bon socle. Les corrections proposées ne sont pas des refontes : ce sont des ajustements précis qui débloquent le potentiel déjà en place. La phase 1 (technique) reste prioritaire absolue : sans elle, les autres optimisations ne produisent pas leurs effets.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 02 ============== -->
+<section class="section" id="performance">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <h2 class="section-title">Performance technique</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Lecture des données PageSpeed Insights (Lighthouse 13.0.1, Moto G Power émulé / 4G ralentie, 26 avril 2026).</p>
+
+      <h3>Scores Lighthouse — Mobile vs Desktop</h3>
+      <div class="t-wrap">
+      <table>
+        <thead><tr><th>Métrique</th><th>Mobile</th><th>Desktop</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Performance globale</td><td>69 / 100</td><td>98 / 100</td><td><span class="tag warn">Écart anormal</span></td></tr>
+          <tr><td>Accessibility</td><td>96</td><td>96</td><td><span class="tag good">Bon</span></td></tr>
+          <tr><td>Best Practices</td><td>100</td><td>100</td><td><span class="tag good">Excellent</span></td></tr>
+          <tr><td>SEO on-page</td><td>100</td><td>100</td><td><span class="tag good">Excellent</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Core Web Vitals Mobile — détail</h3>
+      <div class="t-wrap">
+      <table>
+        <thead><tr><th>Indicateur</th><th>Valeur</th><th>Seuil "good"</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td>First Contentful Paint</td><td>3,5 s</td><td>&lt; 1,8 s</td><td><span class="tag crit">Critique</span></td></tr>
+          <tr><td>Largest Contentful Paint</td><td>5,9 s</td><td>&lt; 2,5 s</td><td><span class="tag crit">Critique</span></td></tr>
+          <tr><td>Total Blocking Time</td><td>40 ms</td><td>&lt; 200 ms</td><td><span class="tag good">Bon</span></td></tr>
+          <tr><td>Cumulative Layout Shift</td><td>0</td><td>&lt; 0,1</td><td><span class="tag good">Excellent</span></td></tr>
+          <tr><td>Speed Index</td><td>4,8 s</td><td>&lt; 3,4 s</td><td><span class="tag warn">Moyen</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Pistes de solution priorisées</h3>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Render blocking — gain 1 130 ms</div>
+          <h4>Du CSS et JS bloque l'affichage initial</h4>
+          <p>Les ressources sont chargées de façon synchrone, le navigateur attend leur exécution avant de rendre la page.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Action dev</div>
+          <h4>CSS critique inline + JS asynchrone</h4>
+          <ul>
+            <li>Extraire le CSS au-dessus du fold et l'inliner dans le &lt;head&gt;</li>
+            <li>Ajouter <code>async</code> ou <code>defer</code> sur les scripts non critiques</li>
+            <li><code>&lt;link rel="preload"&gt;</code> sur les fonts et l'image hero</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Image delivery — gain 1 083 KiB mobile</div>
+          <h4>Images hero servies trop lourdes sur mobile</h4>
+          <p>Le visuel hero (photo de mine en arrière-plan) est probablement servi en pleine résolution sur tous les terminaux.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Action dev</div>
+          <h4>Format moderne + responsive</h4>
+          <ul>
+            <li>Convertir en WebP ou AVIF (gain 30-50%)</li>
+            <li>Utiliser <code>srcset</code> avec versions mobile/tablet/desktop</li>
+            <li><code>loading="lazy"</code> sur tout ce qui est sous le fold</li>
+            <li><code>fetchpriority="high"</code> sur l'image LCP uniquement</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Cache lifetimes — gain 1 097 KiB</div>
+          <h4>Ressources statiques rechargées trop souvent</h4>
+          <p>Les fichiers CSS, JS, fonts, images sont rechargés à chaque visite faute d'en-têtes Cache-Control configurés correctement.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Action serveur</div>
+          <h4>Configurer Cache-Control côté serveur</h4>
+          <ul>
+            <li>Assets versionnés (CSS/JS/images) : <code>max-age=31536000, immutable</code></li>
+            <li>HTML : <code>no-cache</code> ou <code>max-age=300</code></li>
+            <li>Activer Brotli ou Gzip si pas déjà fait</li>
+            <li>Vérifier la présence d'un CDN (Cloudflare gratuit recommandé)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="callout-tag">À vérifier</span>
+        Le rapport Chrome User Experience indique "No Data — not enough real-world speed data". Le trafic réel actuel est trop faible pour générer un échantillon statistiquement significatif sur 28 jours. Une fois l'audience montée, ces données apparaîtront automatiquement et permettront de mesurer les améliorations.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 03 ============== -->
+<section class="section" id="seo">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <h2 class="section-title">Visibilité & indexabilité</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Le rapport Semrush affiche un score de "Santé du site" de 95% — chiffre trompeur car il porte sur seulement 6 pages explorées. Le vrai problème est en amont.</p>
+
+      <h3>Lecture critique du rapport Semrush</h3>
+      <div class="t-wrap">
+      <table>
+        <thead><tr><th>Indicateur</th><th>Valeur</th><th>Interprétation réelle</th></tr></thead>
+        <tbody>
+          <tr><td>Pages explorées</td><td>6</td><td>Crawl très partiel — la SPA bloque l'exploration</td></tr>
+          <tr><td>Erreurs</td><td>0</td><td>Faute de matière à analyser</td></tr>
+          <tr><td>Avertissements</td><td>3</td><td>H1 manquants, faible ratio texte/HTML, faible nombre de mots</td></tr>
+          <tr><td>Avis</td><td>2</td><td>llms.txt absent, 1 page faiblement maillée</td></tr>
+          <tr><td>Pages bots IA bloquées</td><td>0</td><td>Pas de blocage volontaire — bonne base</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Indexabilité</div>
+          <h4>Quand on fetche une URL, on n'obtient que le titre</h4>
+          <p>Toute requête vers almanogroup.com (home, /products, /services, /about) renvoie au crawler un HTML quasi vide. Le contenu est entièrement injecté par JavaScript côté client.</p>
+          <p>Google peut exécuter le JS dans certains cas, mais avec un retard et une fiabilité moindres. Les bots IA et les aperçus sociaux ne le font pas.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Solution technique</div>
+          <h4>Rendu côté serveur ou prerendering</h4>
+          <ul>
+            <li><strong>Option recommandée</strong> : Prerender.io ou équivalent — service qui génère des versions HTML statiques pour les bots, sans toucher au framework existant</li>
+            <li>Configuration via le serveur (NGINX/Apache) ou via le CDN (Cloudflare Workers)</li>
+            <li>Coût : ~200€/mois pour une centaine de pages crawlées</li>
+            <li>Délai de mise en place : 1 à 2 semaines, sans refonte</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Visibilité IA</div>
+          <h4>llms.txt absent</h4>
+          <p>Standard émergent (équivalent à robots.txt mais pour les LLM) qui guide la manière dont les modèles d'IA citent le site. Sans ce fichier, ChatGPT Search, Perplexity et Claude n'ont pas de directive claire.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Action rapide</div>
+          <h4>Ajouter un fichier llms.txt à la racine</h4>
+          <ul>
+            <li>Créer <code>/llms.txt</code> avec présentation de l'entreprise, structure du site, contenus à privilégier</li>
+            <li>Déposer en parallèle un <code>/llms-full.txt</code> avec contenu structuré complet</li>
+            <li>Format markdown standard, ~30 minutes de travail</li>
+            <li>Référence : llmstxt.org</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">SEO sémantique</div>
+          <h4>Faible nombre de mots / faible ratio texte-HTML</h4>
+          <p>Les pages ont peu de contenu rédactionnel. Pour un acheteur B2B qui cherche des informations techniques précises (spécifications, dimensions, conditions d'emploi), c'est un manque concret.</p>
+          <p>Conséquence : zéro positionnement organique sur la longue traîne ("pneu OTR 4000R57 Bridgestone Guinée", "fournisseur lubrifiant mine or Sahel").</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Stratégie contenu</div>
+          <h4>Enrichir progressivement avec du contenu métier</h4>
+          <ul>
+            <li>Étoffer chaque fiche produit : 200 mots min., contexte d'usage, compatibilité, garantie</li>
+            <li>Lancer un blog technique en français : 1-2 articles/mois, format guide d'achat ou comparatif</li>
+            <li>Pages dédiées par application : "Pneus pour mines d'or en Afrique de l'Ouest", "Lubrifiants pour climat tropical"</li>
+            <li>Glossaire/FAQ B2B : termes métier qui sont autant de requêtes longue traîne</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 04 ============== -->
+<section class="section" id="parcours">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <h2 class="section-title">Parcours testé pas à pas</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Test complet réalisé sur captures vérifiées : home → services → produits → ajout au panier → checkout. Lecture détaillée de chaque étape ci-dessous.</p>
+
+      <h3>Cartographie du parcours réel</h3>
+      <div class="t-wrap">
+      <table>
+        <thead><tr><th>Étape</th><th>Élément observé</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Header</td><td>Email + tel + LinkedIn/IG/FB visibles dès l'arrivée</td><td><span class="tag good">Bon réflexe</span></td></tr>
+          <tr><td>Hero home</td><td>"Services d'appui minier à travers l'Afrique" + double CTA Voir/Devis</td><td><span class="tag good">Promesse claire</span></td></tr>
+          <tr><td>Sous-titre home</td><td>Pneumatiques + lubrifiants + location + appui minier</td><td><span class="tag good">Périmètre lisible</span></td></tr>
+          <tr><td>Catégories home</td><td>4 cartes avec visuels — visuels IA-générés un peu artificiels</td><td><span class="tag warn">Crédibilité limitée</span></td></tr>
+          <tr><td>Pourquoi Almano</td><td>4 piliers : Qualité / Livraison / Expertise / Disponibilité</td><td><span class="tag good">Bon pitch</span></td></tr>
+          <tr><td>Nos clients</td><td>2 logos seulement (Banki Truck, Dynamic Mining)</td><td><span class="tag warn">Effet inverse</span></td></tr>
+          <tr><td>Marques OEM</td><td>Absentes de la home — citées uniquement page Services</td><td><span class="tag warn">Mal placé</span></td></tr>
+          <tr><td>Page Services</td><td>4 services détaillés avec bullets précis + CTA Devis</td><td><span class="tag good">Bien construit</span></td></tr>
+          <tr><td>Page Produits</td><td>Filtres par type de pneu, mais pas par marque/engin/SKU</td><td><span class="tag warn">À enrichir</span></td></tr>
+          <tr><td>Fiches produit</td><td>Catégories et descriptions en EN sur site FR</td><td><span class="tag crit">Incohérence localisation</span></td></tr>
+          <tr><td>Locations engins</td><td>Affichage "GNF 0 / day" au lieu de "Sur devis"</td><td><span class="tag warn">Wording à corriger</span></td></tr>
+          <tr><td>Panier latéral</td><td>Slide-over moderne, total estimatif, +/- quantités</td><td><span class="tag good">Bien fait</span></td></tr>
+          <tr><td>Checkout</td><td>Formulaire court, drapeau Guinée pré-sélectionné, paiement bancaire mentionné</td><td><span class="tag good">Adapté B2B Afrique</span></td></tr>
+          <tr><td>Champs checkout</td><td>Pas de site/lieu de livraison ni délai souhaité ni pièce jointe</td><td><span class="tag warn">Sous-équipé</span></td></tr>
+          <tr><td>WhatsApp</td><td>Widget présent, sans SLA ni positionnement clair</td><td><span class="tag warn">Sous-exploité</span></td></tr>
+          <tr><td>Footer</td><td>Complet, "Conakry, Republic of Guinea" affiché</td><td><span class="tag good">Bon</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Hiérarchie CTA à inverser</h3>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Hiérarchie</div>
+          <h4>Le CTA "Voir les produits" est plus visible que "Demander un devis"</h4>
+          <p>Sur la home, "Voir les produits" est en bouton plein jaune, "Demander un devis" est en outline. Le visiteur est dirigé en priorité vers le catalogue (qui contient des locations à 0 GNF, sources de confusion) plutôt que vers le formulaire devis (qui est la vraie conversion à fort enjeu commercial).</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Action design</div>
+          <h4>Inverser la hiérarchie visuelle</h4>
+          <ul>
+            <li><strong>"Demander un devis"</strong> en bouton principal jaune plein</li>
+            <li><strong>"Voir les produits"</strong> en bouton secondaire outline ou texte</li>
+            <li>Garder le bouton "Demander un devis" du header en plein jaune (déjà bien)</li>
+            <li>Sur les pages Services, les CTA "Demander un devis" sont déjà bien hiérarchisés ✅</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 05 ============== -->
+<section class="section" id="catalogue">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <h2 class="section-title">Catalogue & UX produit</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">La page Produits est mieux construite qu'imaginé : filtres par application, catégories visibles, vrais prix sur les consommables. Trois frictions précises à corriger.</p>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Localisation</div>
+          <h4>Catalogue mixte FR/EN incohérent</h4>
+          <p>Site en français, mais catégories ("BRAKES & FILTERS", "ENGINE & DRIVETRAIN PARTS", "LUBRICANTS & GREASES") et descriptions ("Front brake assembly for Caterpillar 777 haul trucks. Wet disc brake system.") restent en anglais.</p>
+          <p>Effet : signal de site non finalisé, freine les acheteurs francophones moins à l'aise en anglais technique.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Action contenu</div>
+          <h4>Compléter la base produit en français</h4>
+          <ul>
+            <li>Catégories à traduire : Freinage et filtration / Moteur et transmission / Pneus chargeuses et bouteurs / Lubrifiants et graisses / Location d'engins miniers</li>
+            <li>Garder les noms produits techniques (CAT 777, Komatsu PC400, Sandvik TH663i) — c'est une langue universelle métier</li>
+            <li>Traduire les descriptions courtes (1-2 phrases par produit, ~50 produits = 1-2 jours de travail)</li>
+            <li>Synchroniser avec la version EN qui pourra rester telle quelle</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Wording</div>
+          <h4>Locations engins affichées "GNF 0 / day"</h4>
+          <p>Tous les produits "Heavy Mining Equipment Rental" ont un prix à 0 GNF visible, alors que le détail mentionne "Pricing on request". L'effet visuel est confus : signal d'amateurisme ou de prix inexact.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Quick win</div>
+          <h4>Remplacer l'affichage par "Sur devis"</h4>
+          <ul>
+            <li>Côté back-office : ajouter un statut produit "Pricing on request" qui désactive l'affichage du prix</li>
+            <li>Remplacer "GNF 0 / day" par "Tarif sur demande" en français, "Pricing on request" en anglais</li>
+            <li>Modifier le bouton "Ajouter au panier" en "Demander un devis" pour ces produits spécifiques</li>
+            <li>Effort dev : faible, ~½ journée</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Filtres</div>
+          <h4>Filtres limités aux pneus</h4>
+          <p>Les filtres actuels couvrent 4 sous-catégories de pneus, mais le catalogue contient majoritairement des pièces détachées (CAT, Komatsu, Sandvik, Volvo) et des lubrifiants (Mobil, Shell). Pas de recherche par marque, type d'engin ni SKU.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">UX catalogue</div>
+          <h4>Enrichir la barre de filtres</h4>
+          <ul>
+            <li><strong>Filtre par catégorie principale</strong> : Pneus / Pièces détachées / Lubrifiants / Location engins</li>
+            <li><strong>Filtre par marque</strong> : CAT / Komatsu / Sandvik / Volvo / Mobil / Shell / Bridgestone / Michelin</li>
+            <li><strong>Filtre par type d'engin</strong> : Tombereau / Excavatrice / Bulldozer / Niveleuse / Chargeuse</li>
+            <li><strong>Recherche par SKU</strong> ou nom : champ de recherche en haut de la liste (les SKU existent déjà : HEP-C777BA, OTR-2625L, IND-SR4205…)</li>
+            <li>Sur Shopify ou WooCommerce, ces filtres sont natifs ou disponibles via plugin — quelques heures de paramétrage</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Visuels</div>
+          <h4>Incohérence visuelle home vs catalogue</h4>
+          <p>Les visuels des cartes catégorie sur la home ont une esthétique IA-générée (lighting trop flatteur, détails étranges sur engrenages). En revanche, les fiches produit ont des photos packshot propres et des images de marques réelles (Mobil Delvac, Shell Rimula).</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Direction artistique</div>
+          <h4>Aligner sur le standard photo packshot</h4>
+          <ul>
+            <li>Remplacer les visuels catégorie home par des compositions de produits réels (photos catalogue cropées + composition)</li>
+            <li>Encore mieux : commander une session photo terrain réelle en Guinée (équipes, stocks, sites clients) — investissement modéré, ROI fort sur la crédibilité B2B</li>
+            <li>Conserver les photos packshot sur les fiches produit, qui fonctionnent bien</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 06 ============== -->
+<section class="section" id="checkout">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <h2 class="section-title">Panier & checkout</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Le système de panier-devis hybride est bien pensé pour le B2B africain. L'exécution est solide, mais trois éléments critiques manquent pour un parcours commercial complet.</p>
+
+      <h3>Ce qui fonctionne bien</h3>
+      <div class="dual">
+        <div class="dual-col">
+          <h4>Panier latéral — bonne exécution</h4>
+          <ul>
+            <li>Slide-over moderne, classique sur Shopify/WooCommerce</li>
+            <li>Boutons +/- pour quantités, suppression individuelle</li>
+            <li>Total estimatif visible</li>
+            <li>CTA "Passer à la commande" clair</li>
+          </ul>
+        </div>
+        <div class="dual-col">
+          <h4>Checkout — adapté au B2B Afrique</h4>
+          <ul>
+            <li>Mention claire : "Le règlement s'effectue en personne ou par virement bancaire"</li>
+            <li>Note : "Les tarifs définitifs seront confirmés par notre équipe"</li>
+            <li>Drapeau Guinée pré-sélectionné dans le téléphone</li>
+            <li>Formulaire minimal (4 champs) = friction faible</li>
+            <li>Bouton "Envoyer la demande" plutôt que "Payer" = honnête</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Ce qu'il manque pour un parcours B2B complet</h3>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Champ critique manquant</div>
+          <h4>Pas de champ "Site / lieu de livraison"</h4>
+          <p>Pour un acheteur minier, c'est LA question opérationnelle. Une livraison à Boké n'est pas la même qu'à Siguiri ou à Lola, ni qu'à Yaoundé ou Tombouctou. Sans ce champ, l'équipe Almano doit relancer chaque demande pour préciser — frottement et délai.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">À ajouter</div>
+          <h4>Champ obligatoire "Lieu de livraison / site minier"</h4>
+          <ul>
+            <li>Champ texte libre OU liste déroulante par pays + ville</li>
+            <li>Idéalement : carte de couverture intégrée avec délais indicatifs par zone</li>
+            <li>Sous-champ optionnel : "Coordonnées GPS du site" pour les exploitations isolées</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Champ critique manquant</div>
+          <h4>Pas de champ "Délai souhaité / urgence"</h4>
+          <p>Une demande pour livraison sous 7 jours n'est pas la même qu'une planification à 3 mois. L'équipe commerciale a besoin de cette donnée pour prioriser ses réponses et organiser le stock.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">À ajouter</div>
+          <h4>Champ "Échéance de besoin"</h4>
+          <ul>
+            <li>Liste déroulante simple : Urgent (&lt;7j) / Court terme (&lt;1 mois) / Planifié (1-3 mois) / À budgéter</li>
+            <li>Permet aussi à Almano de remonter au comité commercial une vision pipeline structurée</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Capacité manquante</div>
+          <h4>Pas de pièce jointe possible</h4>
+          <p>Les acheteurs B2B miniers ont souvent un cahier des charges, un appel d'offres, des spécifications techniques à transmettre. Sans champ pièce jointe, ils basculent sur l'email — le tracking et la centralisation sont perdus.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">À ajouter</div>
+          <h4>Upload de fichier (PDF, DOCX, images)</h4>
+          <ul>
+            <li>Champ optionnel "Joindre un document (RFQ, cahier des charges, photos)"</li>
+            <li>Limite 10 Mo, formats PDF/DOC/DOCX/JPG/PNG</li>
+            <li>Sur Shopify : plugin Easyfy File Upload ou similaire. Sur WooCommerce : Checkout Field Editor + extension fichiers</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Wording</div>
+          <h4>"Panier" et "Passer à la commande" peuvent prêter à confusion</h4>
+          <p>Pour un acheteur B2B habitué aux vrais e-commerces (paiement en ligne immédiat), ces termes peuvent créer une attente erronée. Quand il arrive sur le checkout et lit "règlement par virement", le décalage peut décrédibiliser.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Microcopy</div>
+          <h4>Aligner le wording sur la réalité B2B</h4>
+          <ul>
+            <li>"Ajouter au panier" → "Ajouter à ma demande" (ou conserver, selon préférence UX)</li>
+            <li>"Voir le panier" → "Voir ma sélection" ou "Ma demande en cours"</li>
+            <li>"Passer à la commande" → "Soumettre la demande" ou "Finaliser la demande"</li>
+            <li>"Total estimatif" → conserver, c'est juste</li>
+            <li>"Envoyer la demande" → conserver, c'est très bien</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Confiance</div>
+          <h4>Pas de SLA de réponse mentionné</h4>
+          <p>Après "Envoyer la demande", quel est le délai de retour ? 2 heures ? 24 heures ? 3 jours ? Le silence sur ce point génère anxiété et relances inutiles. Pour un acheteur qui hésite à soumettre, cet engagement est rassurant.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Engagement explicite</div>
+          <h4>Promesse de réponse mesurable</h4>
+          <ul>
+            <li>Sous le bouton "Envoyer la demande" : "Réponse de notre équipe sous 24 heures ouvrées"</li>
+            <li>Page de confirmation post-envoi : récapitulatif demande + délai promis + numéro de suivi</li>
+            <li>Email automatique de confirmation avec mention SLA + alternative WhatsApp</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 07 ============== -->
+<section class="section" id="confiance">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <h2 class="section-title">Signaux de confiance B2B</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Pour qu'une mine prenne au sérieux Almano, le site doit répondre à des questions précises avant même que l'acheteur formule sa demande.</p>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Visibilité partenaires</div>
+          <h4>Marques OEM citées en page Services, absentes de la home</h4>
+          <p>Le bloc "Pneumatiques miniers tout-terrain" en page Services mentionne explicitement "Michelin, Bridgestone, Goodyear et Continental". Mais un visiteur qui arrive sur la home et ne navigue pas plus loin ne le voit jamais.</p>
+          <p>Or les logos Bridgestone et Michelin sont des arguments de réassurance massifs auprès des directions achat.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">À ajouter en home</div>
+          <h4>Bandeau "Marques distribuées" en home</h4>
+          <ul>
+            <li>Bandeau de logos OEM partenaires : Michelin, Bridgestone, Goodyear, Continental, Mobil, Shell, et autres marques distribuées</li>
+            <li>Position recommandée : juste sous le hero ou juste au-dessus de "Pourquoi choisir Almano"</li>
+            <li>Mention "Distributeur de" ou "Partenaire de" + logos en niveaux de gris ou couleur sobre</li>
+            <li>Vérifier les autorisations de marque avant publication</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Preuves clients</div>
+          <h4>Seulement 2 logos clients = effet inverse</h4>
+          <p>"Banki Truck" et "Dynamic Mining" sont les deux seules références affichées. En B2B, moins de 4-5 logos donne paradoxalement l'impression d'une jeune entreprise qui peine à recruter.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">3 options</div>
+          <h4>Choisir entre étoffer, requalifier ou retirer</h4>
+          <ul>
+            <li><strong>Étoffer</strong> : ajouter d'autres références (avec autorisation), même petites mines ou prestataires</li>
+            <li><strong>Requalifier</strong> : remplacer "Nos clients" par "Ils nous font confiance" et ajouter un témoignage incarné (citation + photo + fonction)</li>
+            <li><strong>Retirer temporairement</strong> : supprimer la section tant que le portefeuille n'est pas étoffé, et la réintégrer plus tard avec 5+ logos</li>
+            <li>Recommandation : option 2, qui transforme une faiblesse quantitative en force qualitative</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagnostic">
+        <div class="diagnostic-side problem">
+          <div class="diagnostic-tag">Page À propos</div>
+          <h4>Pas d'incarnation humaine visible</h4>
+          <p>L'avantage légitime d'Almano — une équipe locale qui connaît le terrain — n'est pas matérialisé sur le site. En B2B, les acheteurs veulent identifier des humains derrière une promesse.</p>
+        </div>
+        <div class="diagnostic-side solution">
+          <div class="diagnostic-tag">Contenu À propos</div>
+          <h4>Page équipe + récit fondateur</h4>
+          <ul>
+            <li>Page équipe avec direction commerciale et technique : photos pro, fonctions, années d'expérience, langues parlées</li>
+            <li>Récit fondateur court : pourquoi Almano, comment l'entreprise s'est construite, vision pour le secteur minier africain</li>
+            <li>Photos terrain réelles : entrepôt Conakry, équipes en intervention, livraisons sur sites</li>
+            <li>Effet attendu : crédibilise la promesse "expertise terrain" qui aujourd'hui n'a pas de preuve</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Les 8 questions auxquelles le site doit répondre visuellement</h3>
+      <div class="t-wrap">
+      <table>
+        <thead><tr><th>Question implicite</th><th>État actuel</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>Distributeur officiel de quelles marques ?</td><td>Citées page Services uniquement</td><td>Bandeau home OEM</td></tr>
+          <tr><td>Quelles mines déjà servies ?</td><td>2 logos clients</td><td>Étoffer ou requalifier</td></tr>
+          <tr><td>Délai de livraison vers mon site ?</td><td>Non précisé</td><td>Carte de couverture + délais indicatifs</td></tr>
+          <tr><td>Stock disponible ?</td><td>Non visible sur fiches</td><td>Pastille "En stock / Sur commande"</td></tr>
+          <tr><td>Garanties ?</td><td>Non documenté</td><td>Page dédiée par catégorie produit</td></tr>
+          <tr><td>SAV / Retreading ?</td><td>Non documenté</td><td>Section process + interlocuteurs</td></tr>
+          <tr><td>Certifications ?</td><td>Non visible</td><td>Bandeau ISO + certifications constructeurs</td></tr>
+          <tr><td>Qui sont les humains ?</td><td>Non visible</td><td>Page équipe incarnée</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 08 ============== -->
+<section class="section" id="bench">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <h2 class="section-title">Benchmark concurrentiel</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Le marché des fournitures pneumatiques et industrielles miniers en Afrique de l'Ouest et Centrale se structure en quatre cercles. Almano joue sur le 3e ; sa concurrence digitale vient surtout du 4e.</p>
+
+      <h3>Cartographie des acteurs</h3>
+      <div class="t-wrap">
+      <table>
+        <thead><tr><th>Cercle</th><th>Acteurs</th><th>Rapport à Almano</th></tr></thead>
+        <tbody>
+          <tr><td>1 — OEM mondiaux</td><td>Bridgestone, Michelin, Goodyear, Continental, BKT</td><td><strong>Partenaires</strong>, pas concurrents</td></tr>
+          <tr><td>2 — Solutions services intégrées</td><td>Bridgestone Mining Solutions, Michelin Earthmover Services</td><td>Concurrents indirects sur gros comptes</td></tr>
+          <tr><td>3 — Distributeurs régionaux</td><td>Almano, distributeurs locaux par pays</td><td><strong>Positionnement Almano</strong></td></tr>
+          <tr><td>4 — Plateformes & importateurs</td><td>OTRTires, DirectIndustry, importateurs SA, négociants</td><td><strong>Vraie concurrence digitale</strong></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Comparatif des références digitales et leçons à tirer</h3>
+      <div class="t-wrap">
+      <table>
+        <thead><tr><th>Référence</th><th>Force principale</th><th>À transposer chez Almano</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bridgestone Mining Solutions</strong></td><td>Contenu technique, calculateurs ROI, B-TAG IoT</td><td>Fiches produit techniques structurées en français</td></tr>
+          <tr><td><strong>Michelin Earthmover</strong></td><td>Storytelling RSE, retreading, gestion flotte</td><td>Discours sur durée de vie et coût total</td></tr>
+          <tr><td><strong>OTRTires.com</strong></td><td>Procurement service "any tire", chat live, devis rapide</td><td>Promesse "any tire, any size, anywhere in West & Central Africa"</td></tr>
+          <tr><td><strong>DirectIndustry</strong></td><td>Filtres par application, comparateur</td><td>Filtres par type de mine et de tombereau</td></tr>
+          <tr><td><strong>Distributeurs SA (Goscor, Bell)</strong></td><td>Couverture pan-africaine, logistique mature</td><td>Mettre en avant la spécialisation Afrique de l'Ouest comme avantage de proximité</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Différenciation possible pour Almano</h3>
+      <p>Almano ne battra ni Bridgestone sur la profondeur technique, ni OTRTires sur le catalogue mondial, ni les distributeurs sud-africains sur le volume. Sa zone de force légitime est ailleurs.</p>
+
+      <div class="insight">
+        <div class="insight-num">A</div>
+        <div>
+          <h4>Proximité géographique active</h4>
+          <p>Implantation Conakry, couverture Afrique de l'Ouest et Centrale. Délai de mise à disposition vers les sites isolés que les distributeurs sud-africains ou européens ne savent pas tenir.</p>
+          <p><strong>À matérialiser</strong> : carte de couverture interactive avec délais indicatifs par zone (Boké, Siguiri, Lola, Tombouctou, Yaoundé, Pointe-Noire). Page "Notre logistique" avec récit du réseau (transitaires partenaires, dédouanement, voies routières et fluviales).</p>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-num">B</div>
+        <div>
+          <h4>Connaissance fine du marché local</h4>
+          <p>Contraintes douanières spécifiques par pays, pratiques de paiement en devises mixtes, logistique route + train + voie d'eau. Une expertise que les acteurs lointains n'ont pas.</p>
+          <p><strong>À matérialiser</strong> : guide téléchargeable "Approvisionnement minier en Afrique de l'Ouest et Centrale" — ressource gratuite type lead magnet, qui démontre l'expertise et capture les leads des acheteurs en phase exploratoire.</p>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-num">C</div>
+        <div>
+          <h4>Multi-marques + multi-catégories</h4>
+          <p>Pneus + lubrifiants + pièces détachées + location, là où chaque OEM est mono-marque. Logique de "guichet unique" pour un responsable maintenance qui n'a pas envie de gérer 5 fournisseurs.</p>
+          <p><strong>À matérialiser</strong> : positionnement clair en home "Votre point d'entrée unique pour l'approvisionnement minier" + page "Comptes-cadres" pour les grosses mines avec dispositif d'approvisionnement régulier multi-catégories.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 09 ============== -->
+<section class="section" id="insights">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <h2 class="section-title">Insights stratégiques</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Les 7 insights transverses qui découlent du croisement de toutes les données. Chacun avec son angle d'attaque concret.</p>
+
+      <div class="insight">
+        <div class="insight-num">01</div>
+        <div>
+          <h4>Le rendu côté serveur n'est pas une question technique, c'est une question stratégique</h4>
+          <p>Tant que les bots ne lisent pas le site, aucun investissement marketing n'est rentabilisé : SEO nul, aperçus sociaux cassés, LLM ne peuvent pas citer la marque, outils d'audit limités. C'est le seul chantier qui débloque tous les autres.</p>
+          <p><strong>Action</strong> : intégrer Prerender.io ou équivalent en 1-2 semaines, sans refonte. Mesurer l'avant/après sur le nombre de pages indexées par Google Search Console.</p>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-num">02</div>
+        <div>
+          <h4>Le widget WhatsApp est un avantage concurrentiel sous-exploité</h4>
+          <p>WhatsApp Business est le canal pro dominant en Afrique B2B. La présence du widget est juste, mais la promesse n'est pas explicite : SLA de réponse, langues parlées, horaires, équipes.</p>
+          <p><strong>Action</strong> : transformer le widget en vraie promesse commerciale ("Réponse sous 2h en jours ouvrés • FR/EN") avec lien direct vers un numéro WhatsApp Business officiel. Mettre en place WhatsApp Business API pour automatiser les premières réponses et qualifier les leads.</p>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-num">03</div>
+        <div>
+          <h4>Pas de discours sur le coût total de possession</h4>
+          <p>L'achat de pneus miniers ne se décide pas sur le prix unitaire mais sur le coût par tonne transportée. C'est le langage des directions opérationnelles. Aujourd'hui Almano vend des produits, pas une logique d'optimisation économique.</p>
+          <p><strong>Action</strong> : créer un calculateur ROI simple (durée de vie estimée x charge transportée x coût unitaire = coût/tonne) sur les 5-10 références de pneus principales. Outil interactif qui devient à la fois un argument de vente et un lead magnet.</p>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-num">04</div>
+        <div>
+          <h4>Pas d'approche par persona</h4>
+          <p>Un responsable maintenance ne cherche pas la même chose qu'un directeur achat, ni qu'un patron de site. Aujourd'hui : une seule entrée pour tous.</p>
+          <p><strong>Action</strong> : segmenter les CTA et contenus. Page "Pour les responsables maintenance" (catalogue rapide, urgence, SAV) et "Pour les directions achat" (RFP, comptes-cadres, conditions commerciales) accessibles depuis la home. Ne pas multiplier au-delà — 2 personas suffisent dans un premier temps.</p>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-num">05</div>
+        <div>
+          <h4>L'absence de contenu éditorial est un manque à gagner SEO</h4>
+          <p>Les requêtes B2B mining sont longues et techniques : "durée de vie pneu 4000R57 mine or sahel", "comparatif pneu OTR Bridgestone vs Michelin tombereau", "réglementation import pneus miniers Guinée".</p>
+          <p><strong>Action</strong> : lancer un blog technique en français à raison d'un article par mois, avec rotation entre guides d'achat, retours d'expérience, comparatifs et tendances secteur. Investissement faible, ROI organique durable.</p>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-num">06</div>
+        <div>
+          <h4>Le multi-devises reste pertinent même avec le panier-devis</h4>
+          <p>Maintenant que je vois que le tarif final est confirmé manuellement, le multi-devises devient encore plus simple à mettre en place : c'est juste un affichage indicatif côté front. La facturation reste libre.</p>
+          <p><strong>Action</strong> : ajouter sélecteur USD / EUR / GNF avec USD par défaut (la devise de raisonnement des directions achat des grandes mines). Conversion par API daily (exchangerate-api gratuit). Mention claire "Prix indicatif, facturation par devis".</p>
+        </div>
+      </div>
+
+      <div class="insight">
+        <div class="insight-num">07</div>
+        <div>
+          <h4>Le site ne raconte pas l'histoire d'Almano</h4>
+          <p>L'avantage légitime — une équipe locale qui connaît le terrain, des partenariats avec des manufacturiers de référence, une logistique éprouvée — est une histoire forte. Aujourd'hui elle est absente du site.</p>
+          <p><strong>Action</strong> : page À propos courte mais incarnée + page équipe avec photos et fonctions + 2-3 témoignages clients (ou dirigeant d'Almano expliquant la vision). Effet immédiat sur la perception de maturité de l'entreprise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 10 ============== -->
+<section class="section" id="roadmap">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <h2 class="section-title">Roadmap priorisée</h2>
+    </div>
+    <div class="prose">
+      <p class="lead">Quatre phases conçues pour livrer de la valeur visible vite et construire la maturité du dispositif progressivement. La phase 1 reste le levier qui démultiplie tout le reste.</p>
+
+      <div class="roadmap">
+        <div class="phase">
+          <div class="phase-time">Phase 1<br>0–4 semaines</div>
+          <div>
+            <div class="phase-title">Débloquer le socle technique</div>
+            <ul>
+              <li>Implémenter Prerender.io ou équivalent — la priorité absolue</li>
+              <li>Optimiser le LCP mobile : préchargement image hero, format WebP/AVIF, srcset responsive</li>
+              <li>Corriger les render-blocking requests (CSS critique inline, JS en defer)</li>
+              <li>Configurer les headers Cache-Control sur les assets statiques</li>
+              <li>Vérifier la propreté des balises Open Graph pour LinkedIn / WhatsApp / Slack</li>
+              <li>Soumettre le sitemap à Google Search Console + Bing Webmaster</li>
+              <li>Créer un fichier llms.txt pour préparer la visibilité par IA</li>
+              <li><strong>Quick wins parallèles</strong> : remplacer "GNF 0 / day" par "Tarif sur demande" + traduire les catégories produits en français</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-time">Phase 2<br>4–10 semaines</div>
+          <div>
+            <div class="phase-title">Compléter l'expérience B2B</div>
+            <ul>
+              <li>Enrichir le checkout : champ site/lieu de livraison, échéance, pièce jointe, SLA réponse</li>
+              <li>Ajouter le bandeau "Marques distribuées" en home (Michelin, Bridgestone, Goodyear, Continental, Mobil, Shell)</li>
+              <li>Étoffer ou requalifier la section "Nos clients"</li>
+              <li>Activer le multi-devises (USD par défaut, EUR, GNF)</li>
+              <li>Inverser la hiérarchie CTA home : "Demander un devis" en plein, "Voir produits" en outline</li>
+              <li>Créer la page équipe + page À propos incarnée</li>
+              <li>Préciser la promesse WhatsApp (SLA, langues, horaires)</li>
+              <li>Enrichir les filtres catalogue (marque, type d'engin, recherche SKU)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-time">Phase 3<br>10–20 semaines</div>
+          <div>
+            <div class="phase-title">Construire la machine de contenu</div>
+            <ul>
+              <li>Lancer un blog technique en français : guides d'achat, comparatifs, retours d'expérience</li>
+              <li>Produire des fiches métier par persona (responsable maintenance, direction achat)</li>
+              <li>Créer une carte interactive de couverture logistique avec délais indicatifs</li>
+              <li>Développer le calculateur ROI / coût par tonne sur les références principales</li>
+              <li>Mettre en place le suivi GA4 + Search Console + tableau de bord KPI marketing</li>
+              <li>Activer les premières campagnes SEA très ciblées (LinkedIn Ads par fonction, Google Ads sur requêtes longue traîne)</li>
+              <li>Publier 2-3 études de cas client (anonymisées si nécessaire)</li>
+              <li>Session photo terrain réelle en Guinée — entrepôt, équipes, livraisons</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-time">Phase 4<br>20+ semaines</div>
+          <div>
+            <div class="phase-title">Maturer et défendre la position</div>
+            <ul>
+              <li>Travailler le narratif coût total de possession (étendre le calculateur ROI)</li>
+              <li>Développer un programme de fidélité B2B (récurrence consommables)</li>
+              <li>Tester les partenariats de contenu avec les médias miniers africains</li>
+              <li>Intégration CRM (Hubspot ou équivalent) avec scoring des leads devis</li>
+              <li>Programme de retreading / économie circulaire pneus (positionnement RSE)</li>
+              <li>Optimisation continue par tests A/B sur les pages produit et formulaires devis</li>
+              <li>WhatsApp Business API pour automatiser les premières qualifications</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout good">
+        <span class="callout-tag">Principe directeur</span>
+        Chaque phase suppose la précédente livrée. La phase 1 est le levier qui démultiplie tout le reste — sans elle, les optimisations de phase 2-4 ne produisent qu'une fraction de leur effet. Concentrer les ressources sur les 4 premières semaines, même au détriment du reste à court terme, est l'arbitrage le plus rentable.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <h3>Audit produit pour cadrage stratégique.</h3>
+        <p>Document de travail destiné à orienter les décisions de refonte technique, éditoriale et commerciale du site almanogroup.com. À actualiser au fil des livraisons et de l'évolution des données analytics.</p>
+      </div>
+      <div>
+        <h3>Sources & méthode</h3>
+        <p>PageSpeed Insights (Lighthouse 13.0.1, Moto G Power émulé / 4G ralentie, 26 avril 2026). Semrush Site Audit (projet "Almano", 26 avril 2026). Crawl manuel des URL principales. Test parcours complet sur captures réelles fournies. Recherche concurrentielle externe sur DirectIndustry, OTRTires, Bridgestone, Michelin, AMS.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">26 avril 2026 · document de travail</div>
+  </div>
+</footer>
+
+</body>
+</html>
